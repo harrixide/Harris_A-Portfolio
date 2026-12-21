@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spray Studio | Harris Aslam</title>
+<meta name="description" content="Edit a tracked spray can in motion, inspect its SAM 2 mask or experiment with your own clip in the browser.">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
+<body>
+<header><a href="../#projects">← Portfolio</a><b><i></i>Spray Studio</b><a href="spray-studio-guest.zip" download>Full editor ↓</a></header>
+<main>
+<div class="lead"><div><small>HARRIS ASLAM &nbsp; / &nbsp; COMPUTER VISION</small><h1>Custom VFX</h1></div>
+<div class="row"><button id="reset">Reset</button><button id="save" class="primary">Export clip ↓</button></div></div>
+<div class="layout">
+<section class="preview">
+<div class="bar"><span id="clip">Studio take 01</span><button id="compare" aria-pressed="false">See original</button></div>
+<div class="viewport"><canvas id="stage" width="432" height="480" aria-label="Video preview. Drag across an object to draw a mask."></canvas></div>
+<div class="transport"><button id="play">Play</button><input id="time" type="range" min="0" max="5" step=".001" value="0" aria-label="Playhead"><output id="clock">0.00 / 5.00</output></div>
+</section>
+<aside>
+<div class="row between"><h2>Object mask</h2><button id="mask" aria-pressed="false">Show mask</button></div>
+<p id="tip">SAM 2 tracked the spray can across 75 frames. Drag a box on the video to replace the selection.</p>
+<div class="row"><button id="undo" hidden>Undo box</button><button id="sample">Restore sample</button><button id="upload">Open video ↑</button><input type="file" accept="video/*" id="file" hidden></div>
+<hr>
+<h2>Can effects</h2>
+<div class="tabs" id="effects"><button data-fx="plain">Original</button><button data-fx="color" aria-pressed="true">Color</button><button data-fx="glow">Glow</button><button data-fx="sand">Sand</button><button data-fx="water">Water</button><button data-fx="bolt">Lightning</button></div>
+<div class="row"><input aria-label="Effect color" type="color" value="#ff395d" id="tint"><label for="mix">Strength</label><input type="range" id="mix" value="86" aria-label="Strength"><output id="pct">86%</output></div>
+<hr><h2>Replace background</h2>
+<div id="scenes"><button data-bg="" aria-pressed="true">Off</button><button data-bg="neon" title="Neon Harbor" aria-label="Neon Harbor"></button><button data-bg="purple-island" title="Purple Island" aria-label="Purple Island"></button><button data-bg="amber" title="Amber Ruins" aria-label="Amber Ruins"></button><button data-bg="glacier" title="Glacier Dawn" aria-label="Glacier Dawn"></button></div>
+<div class="row between"><label for="transition">Transition</label><select id="transition"><option value="">Off</option><option value="portal">Green vortex</option><option value="dip">Dip to black</option><option value="dissolve">Dissolve to original</option></select></div>
+<p id="status" role="status"></p>
+</aside></div>
+<footer><div><b>Browser edition</b><p>Open a video and drag a box at different times. The mask moves between your marks. Clips stay on this device. Exports are silent and limited to the first five seconds.</p></div>
+<div><b>Full guest editor</b><p>For SAM 2 tracking on your own videos, cap effects, Blender physics and full MP4 renders, <a href="spray-studio-guest.zip" download>download the Docker project</a>. Requires Linux with Docker. Setup instructions are inside.</p></div></footer>
+<video id="media" muted playsinline preload="auto" hidden></video>
+</main></body></html>
